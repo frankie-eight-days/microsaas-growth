@@ -3,261 +3,268 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Build Plan · Micro-SaaS Agentic Growth Platform</title>
-<meta name="description" content="Demo-first 24h build plan. Build a faked end-to-end demo, then make it real one stage at a time." />
+<title>Townie — the 24-hour build plan</title>
+<meta name="description" content="Demo-first build plan: build the whole thing on fixtures end-to-end, then make it real one stage at a time." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0b0e;--panel:#131217;--panel-2:#17151c;--inner:#0e0d12;
-    --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
-    --ink:#f4f1ee;--muted:#a39e98;--faint:#736e69;
-    --accent:#ff7a18;--accent-2:#ffb347;--glow:rgba(255,122,24,.18);
+    --paper:#FBFAF7;--surface:#FFFFFF;--ink:#1A1613;--muted:#6E665E;--faint:#9C948A;
+    --line:#E7E0D5;--line-soft:#F1ECE3;--accent:#E2580B;--accent-ink:#B8460A;--accent-soft:#FBEEE4;
+    --font-display:'Fraunces',Georgia,serif;
+    --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  body{
-    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;
-    display:flex;flex-direction:column;
-    background-image:
-      radial-gradient(900px 500px at 85% -10%, var(--glow), transparent 60%),
-      radial-gradient(700px 400px at -10% 110%, rgba(255,179,71,.08), transparent 55%);
-  }
-  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:clamp(20px,3.5vw,40px);flex:1;display:flex;flex-direction:column;gap:clamp(20px,2.6vw,30px)}
+  body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:inherit}
 
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
-  .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 14px var(--glow)}
-  .tagchip{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
-  .nav{display:flex;gap:6px}
-  .nav a{font-size:12.5px;color:var(--muted);text-decoration:none;padding:5px 13px;border-radius:999px;border:1px solid transparent;transition:.2s}
-  .nav a:hover{color:var(--ink)}
-  .nav a.active{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .bar{max-width:760px;margin:0 auto;padding:22px clamp(20px,5vw,28px) 0;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .brand .mark{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+  .barlink{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:.18s}
+  .barlink:hover{color:var(--ink);border-color:var(--accent)}
+  .barlink .arr{color:var(--accent)}
+  .next{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:22px 26px;background:var(--surface);margin-top:clamp(48px,7vw,72px);transition:border-color .18s,transform .18s}
+  .next:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .next:hover .chev{transform:translateX(3px)}
+  .nlabel{display:block;font-size:13.5px;color:var(--muted);margin-bottom:3px}
+  .ntitle{display:block;font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .chev{font-size:26px;color:var(--accent);flex:0 0 auto;transition:transform .18s}
 
-  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
-  h1{font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin-top:10px}
-  h1 .grad{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .doc{max-width:760px;margin:0 auto;padding:clamp(26px,5vw,40px) clamp(20px,5vw,28px) 40px}
+  .kicker{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-ink);margin-bottom:14px}
+  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.015em;margin-bottom:22px;max-width:16ch}
+  h1 .u{color:var(--accent)}
 
-  /* principle banner */
-  .principle{
-    border:1px solid rgba(255,122,24,.4);
-    background:linear-gradient(180deg,rgba(255,122,24,.10),var(--inner));
-    border-radius:16px;padding:18px 22px;box-shadow:0 0 26px var(--glow);
-    display:flex;flex-direction:column;gap:6px;
-  }
-  .principle .pk{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-2);font-weight:700}
-  .principle p{font-size:clamp(14px,1.5vw,16.5px);color:#e7e2dc}
-  .principle p b{color:#fff;font-weight:600}
+  .principle{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:clamp(18px,3vw,24px);max-width:62ch}
+  .principle p{font-size:17px;color:#3a342e}
+  .principle p strong{color:var(--ink);font-weight:600}
 
-  /* legend */
-  .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:var(--muted)}
-  .legend .li{display:flex;align-items:center;gap:7px}
-  .swatch{width:13px;height:13px;border-radius:4px;border:1px solid var(--line-2)}
-  .swatch.hero{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent}
-  .swatch.norm{background:var(--panel)}
-  .swatch.up{background:transparent;border-style:dashed}
+  .block{margin-top:clamp(52px,8vw,80px)}
+  .blabel{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:10px}
+  h2{font-family:var(--font-display);font-weight:600;font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;margin-bottom:6px}
+  .bsub{font-size:15px;color:var(--muted);margin-bottom:26px;max-width:58ch}
 
   /* timeline */
-  .timeline{display:flex;flex-direction:column;gap:22px}
-  .phase{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start;position:relative}
-  .rail{position:relative;display:flex;justify-content:center;padding-top:4px}
-  .rail:before{content:"";position:absolute;top:10px;bottom:-44px;left:50%;transform:translateX(-50%);width:2px;background:var(--line)}
-  .phase:last-child .rail:before{display:none}
-  .pnum{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;background:var(--inner);border:2px solid var(--line-2);color:var(--ink);position:relative;z-index:1}
-  .phase.hero .pnum{border-color:var(--accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--bg);box-shadow:0 0 22px var(--glow)}
-  .phase.hero .rail:before{background:linear-gradient(180deg,var(--accent),var(--line))}
+  .phases{margin-top:clamp(44px,7vw,68px);display:flex;flex-direction:column;gap:16px}
+  .phase{display:grid;grid-template-columns:46px 1fr;gap:18px;align-items:start;position:relative}
+  .pnode{position:relative;display:flex;justify-content:center;padding-top:4px}
+  .pnode:before{content:"";position:absolute;top:10px;bottom:-24px;left:50%;transform:translateX(-50%);width:2px;background:var(--line)}
+  .phase:last-child .pnode:before{display:none}
+  .pn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:500;font-size:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--muted);position:relative;z-index:1}
+  .phase.hero .pn{border-color:var(--accent);background:var(--accent);color:#fff}
+  .phase.hero .pnode:before{width:3px;background:linear-gradient(180deg,var(--accent),var(--line))}
 
-  .pbody{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel-2));border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
-  .phase.hero .pbody{border-color:rgba(255,122,24,.45);box-shadow:0 0 26px var(--glow)}
-  .phase.upside .pbody{border-style:dashed}
+  .pcard{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:clamp(17px,2.6vw,22px)}
+  .phase.hero .pcard{border-color:var(--accent)}
+  .phase.upside .pcard{background:transparent;border-style:dashed}
+  .pmark{position:absolute;right:16px;top:6px;font-family:var(--font-display);font-weight:600;font-size:62px;line-height:1;color:#1a16130a;letter-spacing:-.02em;pointer-events:none;user-select:none}
+  .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;position:relative}
+  .phead h3{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .ptag{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .pflag{font-family:var(--font-mono);font-size:11px;font-weight:500;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px;letter-spacing:.02em}
+  .pflag.ghost{color:var(--muted);background:transparent;border:1px solid var(--line)}
+  .pgoal{font-size:15px;color:var(--muted);margin-bottom:16px;max-width:62ch;position:relative}
+  .pgoal strong{color:var(--ink);font-weight:600}
 
-  .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .phead h2{font-size:18px;font-weight:700;letter-spacing:-.01em}
-  .ptime{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
-  .pready{font-size:11px;font-weight:700;color:var(--accent-2);border:1px solid rgba(255,122,24,.4);background:rgba(255,122,24,.08);border-radius:999px;padding:3px 10px;letter-spacing:.03em;white-space:nowrap}
-  .pgoal{font-size:13px;color:var(--muted)}
-  .pgoal b{color:#d7d2cc;font-weight:600}
-  .plabel{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600;margin-bottom:-4px}
+  .minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;position:relative}
+  .mini{border:1px solid var(--line-soft);border-radius:10px;padding:12px 13px;background:var(--paper)}
+  .mh{font-family:var(--font-mono);font-size:12px;color:var(--muted);display:inline-block;margin-bottom:7px;border-bottom:1px solid var(--line);padding-bottom:4px}
+  .mini p{font-size:13px;color:#4a443d;line-height:1.45}
+  .mini p b{color:var(--ink);font-weight:600}
 
-  /* role minis */
-  .minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
-  .mini{background:var(--inner);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;position:relative}
-  .mrole{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--accent-2)}
-  .mrole .emoji{font-size:14px}
-  .mini p{font-size:12.4px;color:var(--muted);line-height:1.45}
-  .mini p b{color:#d7d2cc;font-weight:600}
-  .order{position:absolute;top:11px;right:11px;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--bg);background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:6px;padding:2px 7px}
-  .mini.support{opacity:.82}
-  .mini.support .mrole{color:var(--muted)}
-
-  /* team */
-  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-  .tcard{background:var(--inner);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:3px}
-  .tcard .ti{font-size:22px;line-height:1}
-  .tcard .tr{font-weight:650;font-size:13.5px;margin-top:5px}
-  .tcard .ts{font-size:11.5px;color:var(--muted)}
-  .tcard .tn{font-size:11.5px;color:var(--faint);margin-top:4px;border-top:1px dashed var(--line);padding-top:6px}
-
-  /* locks */
+  .sublabel{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:16px 0 9px}
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tcard{border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;background:var(--paper)}
+  .tcard .th{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+  .tcard .tr{font-size:13.5px;font-weight:600;margin-top:3px}
+  .tcard.owned{border-color:var(--accent);background:var(--accent-soft)}
+  .tcard.owned .th{color:var(--accent-ink)}
   .locks{display:flex;flex-wrap:wrap;gap:8px}
-  .lock{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel)}
-  .lock b{color:var(--accent-2);font-weight:600}
-  .lock.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--accent-2);border-color:rgba(255,122,24,.3)}
+  .lock{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper)}
+  .lock b{color:var(--ink);font-weight:600}
+  .lock.code{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
 
-  footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
-  footer a{color:var(--accent-2);text-decoration:none}
+  /* demo beats */
+  .beats{list-style:none;display:flex;flex-direction:column}
+  .beat{display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line-soft);position:relative}
+  .beat:last-child{border-bottom:0}
+  .beat .bt{font-family:var(--font-mono);font-size:12.5px;color:var(--faint)}
+  .beat .bd{font-size:15px;color:#3a342e}
+  .beat .bd b{color:var(--ink);font-weight:600}
+  .beat.wow .bt{color:var(--accent);font-weight:500}
+  .beat.wow .bd{color:var(--ink)}
+  .beat.wow .bd:before{content:"wow";font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:5px;padding:1px 6px;margin-right:9px;vertical-align:2px}
+
+  /* ground rules */
+  .rules{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .rule{display:grid;grid-template-columns:148px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .rule .rt{font-family:var(--font-mono);font-size:12.5px;color:var(--accent-ink)}
+  .rule .rd{font-size:14.5px;color:#4a443d}
+  .rule .rd b{color:var(--ink);font-weight:600}
+
+  /* convex */
+  .cx{border-top:1px solid var(--line)}
+  .cxrow{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .cxrow dt{font-family:var(--font-mono);font-size:13px;color:var(--ink)}
+  .cxrow dd{font-size:14.5px;color:#4a443d}
+  .cxrow dd a{color:var(--muted);text-decoration:none;font-size:12.5px;white-space:nowrap}
+  .cxrow dd a:hover{color:var(--accent)}
+  .cxalso{font-size:13.5px;color:var(--muted);margin-top:16px;max-width:62ch}
+  .cxalso code{font-family:var(--font-mono);font-size:12.5px;color:var(--accent-ink)}
+
+  footer{max-width:760px;margin:40px auto 0;padding:48px clamp(20px,5vw,28px) 64px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--faint);border-top:1px solid var(--line)}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  footer .arr{color:var(--accent)}
 
   @media(max-width:560px){
-    .phase{grid-template-columns:34px 1fr;gap:11px}
-    .pnum{width:34px;height:34px;font-size:14px}
+    .phase{grid-template-columns:34px 1fr;gap:12px}
+    .pn{width:32px;height:32px;font-size:13px}
+    .cxrow,.rule{grid-template-columns:1fr;gap:4px}
+    .pmark{display:none}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .doc>*{animation:rise .5s ease both}
+    .phases{animation-delay:.05s}.block{animation-delay:.08s}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="topbar">
-    <div class="brand"><span class="dot"></span>Micro-SaaS Agentic Growth Platform</div>
-    <nav class="nav">
-      <a href="index.html">Pitch</a>
-      <a href="plan.html" class="active">Build Plan</a>
-    </nav>
-    <div class="tagchip">24h &middot; demo-first</div>
+  <div class="bar">
+    <div class="brand"><span class="mark"></span>Townie</div>
+    <a class="barlink" href="index.html"><span class="arr">&larr;</span> Back to the pitch</a>
   </div>
 
-  <div>
-    <div class="eyebrow">The 24-hour build plan</div>
-    <h1>Build the demo <span class="grad">faked</span>, then make it real.</h1>
-  </div>
-
-  <div class="principle">
-    <span class="pk">The one rule</span>
-    <p>Most teams never make it to a working demo. So we <b>build the whole thing faked, end-to-end, first</b> &mdash; then replace fakes with real, one stage at a time. After Phase&nbsp;1 you can walk on stage <b>at any moment</b> and show something. Features fall off the bottom safely.</p>
-  </div>
-
-  <div class="legend">
-    <span class="li"><span class="swatch hero"></span> Demo insurance &mdash; protect this</span>
-    <span class="li"><span class="swatch norm"></span> Makes it real</span>
-    <span class="li"><span class="swatch up"></span> Upside &mdash; cut freely</span>
-    <span class="li">&#129516; Profiler &nbsp; &#128225; Monitor &nbsp; &#9997;&#65039; Generator &nbsp; &#128421;&#65039; Dashboard</span>
-  </div>
-
-  <div class="timeline">
-
-    <!-- PHASE 0 -->
-    <div class="phase">
-      <div class="rail"><div class="pnum">0</div></div>
-      <div class="pbody">
-        <div class="phead"><h2>Align &amp; brainstorm</h2><span class="ptime">before any code</span></div>
-        <p class="pgoal">Outcome: <b>everyone aligned, the plan agreed, contracts locked.</b> The highest-leverage 30 minutes of the whole event.</p>
-
-        <div class="plabel">Meet the team</div>
-        <div class="team">
-          <div class="tcard"><span class="ti">&#129516;</span><span class="tr">Profiler</span><span class="ts">Ingestion Engineer</span><span class="tn">name: ______</span></div>
-          <div class="tcard"><span class="ti">&#128225;</span><span class="tr">Monitor</span><span class="ts">Research &amp; Realtime</span><span class="tn">name: ______</span></div>
-          <div class="tcard"><span class="ti">&#9997;&#65039;</span><span class="tr">Generator</span><span class="ts">Generation Engineer</span><span class="tn">name: ______</span></div>
-          <div class="tcard"><span class="ti">&#128421;&#65039;</span><span class="tr">Dashboard</span><span class="ts">Frontend / Product</span><span class="tn">name: ______</span></div>
-        </div>
-
-        <div class="plabel">Lock before coding</div>
-        <div class="locks">
-          <span class="lock">Pick the hero <b>demo product</b></span>
-          <span class="lock">Pick one target <b>community</b> (subreddit)</span>
-          <span class="lock code">Profile</span>
-          <span class="lock code">CommunitySignal</span>
-          <span class="lock code">Variant</span>
-          <span class="lock">Agree the <b>fixtures</b> (the fake JSON each stage stands in with)</span>
-        </div>
-      </div>
+  <main class="doc">
+    <div class="kicker">The 24-hour build plan</div>
+    <h1>Build it <span class="u">on fixtures</span> first. Then make it real.</h1>
+    <div class="principle">
+      <p>Most teams never reach a working demo. So we build the whole thing on fixtures, end to end, before we make any of it real &mdash; then swap in the real stages one at a time. After Phase&nbsp;1 we can demo at any moment, and anything we don't finish just falls off the bottom.</p>
     </div>
 
-    <!-- PHASE 1 -->
-    <div class="phase hero">
-      <div class="rail"><div class="pnum">1</div></div>
-      <div class="pbody">
-        <div class="phead"><h2>Walking skeleton</h2><span class="ptime">~first 4 hours</span><span class="pready">&#9733; Demo insurance</span></div>
-        <p class="pgoal">Outcome: a <b>clickable, faked demo</b> that already looks ~80% done. Everything is a fixture. If all else fails, <b>this is still a demo.</b></p>
-        <div class="minis">
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#129516;</span>Profiler</span>
-            <p>A hardcoded <b>profile.json</b> for the demo product. That's it.</p>
+    <!-- TIMELINE -->
+    <section class="phases">
+
+      <div class="phase">
+        <div class="pnode"><span class="pn">0</span></div>
+        <div class="pcard">
+          <span class="pmark">00</span>
+          <div class="phead"><h3>Align</h3><span class="ptag">before any code</span></div>
+          <p class="pgoal">Agree the plan and lock the contracts before anyone splits off. Cheap to do, expensive to skip.</p>
+
+          <div class="sublabel">Four stages, one owner each &middot; 1&ndash;3 open</div>
+          <div class="team">
+            <div class="tcard"><div class="th">profiler</div><div class="tr">Ingestion</div></div>
+            <div class="tcard"><div class="th">monitor</div><div class="tr">Research &amp; Realtime</div></div>
+            <div class="tcard"><div class="th">generator</div><div class="tr">Generation</div></div>
+            <div class="tcard"><div class="th">dashboard</div><div class="tr">Frontend</div></div>
           </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#128225;</span>Monitor</span>
-            <p>The <b>real Convex reactive layer</b> &mdash; schema + live query the board reads &mdash; fed a hardcoded <b>signal.json</b>.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#9997;&#65039;</span>Generator</span>
-            <p>A hardcoded <b>variants.json</b> &mdash; canned posts with canned scores.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#128421;&#65039;</span>Dashboard</span>
-            <p>The <b>board</b>: reads Convex live, renders variant cards, <b>re-ranks by score</b>. A &ldquo;paste repo + GO&rdquo; button loads the fixtures.</p>
+
+          <div class="sublabel">Lock before coding</div>
+          <div class="locks">
+            <span class="lock">Stand up <b>Convex + API keys</b> (hour 0)</span>
+            <span class="lock">Pick the <b>demo product</b> + <b>community</b></span>
+            <span class="lock">Write the validators: <span class="code">Profile</span> <span class="code">CommunitySignal</span> <span class="code">Variant</span></span>
+            <span class="lock">Fixtures that <b>pass the validators</b></span>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- PHASE 2 -->
-    <div class="phase">
-      <div class="rail"><div class="pnum">2</div></div>
-      <div class="pbody">
-        <div class="phead"><h2>Make it real</h2><span class="ptime">the long middle</span><span class="pready">&#10003; Demo-ready throughout</span></div>
-        <p class="pgoal">Swap fakes for real in <b>demo-impact order</b>. Each swap makes the demo more real &mdash; <b>stop anywhere and it still works.</b></p>
-        <div class="minis">
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#129516;</span>Profiler</span>
-            <p>Real <b>repo &rarr; profile</b> for <b>any</b> pasted repo &mdash; makes it interactive on stage.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#128225;</span>Monitor</span>
-            <p>Real <b>subreddit <code>.json</code> signal</b> + a cached snapshot fallback, so posts reference what's discussed <b>now</b>.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#9997;&#65039;</span>Generator</span>
-            <p>Real LLM <b>forum posts in native voice</b>, then the <b>value / native-ness critic</b> whose scores drive the live re-rank.</p>
-          </div>
-          <div class="mini support">
-            <span class="mrole"><span class="emoji">&#128421;&#65039;</span>Dashboard</span>
-            <p>Supporting: real <b>generating / scored states</b> and graceful handling of real latency.</p>
+      <div class="phase hero">
+        <div class="pnode"><span class="pn">1</span></div>
+        <div class="pcard">
+          <span class="pmark">01</span>
+          <div class="phead"><h3>Walking skeleton</h3><span class="ptag">~first 4 hours</span><span class="pflag">demo insurance</span></div>
+          <p class="pgoal">A clickable, fixture-driven demo that already looks finished. <strong>If everything else slips, this still demos.</strong> Every fixture loads into Convex through a seed mutation, so the seam is real from minute one.</p>
+          <div class="minis">
+            <div class="mini"><span class="mh">profiler</span><p>A hardcoded <b>profile.json</b> for the demo product.</p></div>
+            <div class="mini"><span class="mh">monitor</span><p>The Convex schema + <b>seed mutation</b>, fed a hardcoded signal.</p></div>
+            <div class="mini"><span class="mh">generator</span><p>Hardcoded <b>variants</b>: canned posts and scores.</p></div>
+            <div class="mini"><span class="mh">dashboard</span><p>The <b>board</b> renders from a live Convex subscription and re-ranks by score; &ldquo;paste, hit GO&rdquo; runs the seed.</p></div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- PHASE 3 -->
-    <div class="phase upside">
-      <div class="rail"><div class="pnum">3</div></div>
-      <div class="pbody">
-        <div class="phead"><h2>Wows &amp; upside</h2><span class="ptime">only if ahead</span><span class="pready">cut freely</span></div>
-        <p class="pgoal">The moments that separate you from a Reddit reply-bot. Pure upside &mdash; <b>none of it is required to demo.</b></p>
-        <div class="minis">
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#129516;</span>Profiler</span>
-            <p><b>Commit &rarr; new-feature</b> detection that feeds the live-update wow.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#128225;</span>Monitor</span>
-            <p><b>Webhook receiver + cron</b> (wow #2 plumbing) &middot; auto <b>community discovery</b>.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#9997;&#65039;</span>Generator</span>
-            <p><b>Fit-to-thread targeting</b> (wow #1) &middot; meme <b>images via nano-banana</b>.</p>
-          </div>
-          <div class="mini">
-            <span class="mrole"><span class="emoji">&#128421;&#65039;</span>Dashboard</span>
-            <p>Re-rank <b>animation</b> &middot; &ldquo;simulate commit&rdquo; button &middot; approve &rarr; publish.</p>
+      <div class="phase">
+        <div class="pnode"><span class="pn">2</span></div>
+        <div class="pcard">
+          <span class="pmark">02</span>
+          <div class="phead"><h3>Make it real</h3><span class="ptag">the long middle</span><span class="pflag ghost">demo-ready throughout</span></div>
+          <p class="pgoal">Each owner swaps their own fixture for the real thing, against the locked contracts. Integrate end to end in pipeline order.</p>
+          <div class="minis">
+            <div class="mini"><span class="mh">profiler</span><p>Real <b>repo &rarr; profile</b> for a public repo with a README.</p></div>
+            <div class="mini"><span class="mh">monitor</span><p>Real <b>community signal</b> from Hacker News (Algolia), cached.</p></div>
+            <div class="mini"><span class="mh">generator</span><p>Real posts + the <b>critic</b> whose scores drive the re-rank.</p></div>
+            <div class="mini"><span class="mh">dashboard</span><p>Real <b>generating / scored</b> states; handles real latency.</p></div>
           </div>
         </div>
       </div>
-    </div>
 
-  </div>
+      <div class="phase upside">
+        <div class="pnode"><span class="pn">3</span></div>
+        <div class="pcard">
+          <span class="pmark">03</span>
+          <div class="phead"><h3>Wows &amp; upside</h3><span class="ptag">only if ahead</span><span class="pflag ghost">cut freely</span></div>
+          <p class="pgoal">Standout moments. None of it is required to demo.</p>
+          <div class="minis">
+            <div class="mini"><span class="mh">profiler</span><p><b>Commit &rarr; new-feature</b> detection for the live-update moment.</p></div>
+            <div class="mini"><span class="mh">monitor</span><p><b>Webhook + cron</b> plumbing; auto community discovery.</p></div>
+            <div class="mini"><span class="mh">generator</span><p><b>Fit-to-thread</b> targeting; meme images.</p></div>
+            <div class="mini"><span class="mh">dashboard</span><p>Re-rank <b>animation</b>; &ldquo;simulate commit&rdquo; button; approve &rarr; publish.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DEMO -->
+    <section class="block">
+      <div class="blabel">Three minutes, scripted</div>
+      <h2>The demo</h2>
+      <p class="bsub">Kick it off in the first 20 seconds, then narrate while it runs. The story covers the latency.</p>
+      <ol class="beats">
+        <li class="beat"><span class="bt">0:00</span><span class="bd">Paste a known micro-SaaS and hit GO.</span></li>
+        <li class="beat"><span class="bt">0:20</span><span class="bd">Tell the story while the agents run.</span></li>
+        <li class="beat"><span class="bt">1:20</span><span class="bd">Profile, then communities, then posts stream into the board and re-rank.</span></li>
+        <li class="beat wow"><span class="bt">2:00</span><span class="bd">It drafts a post aimed at a <b>specific live thread</b>, in that community's voice.</span></li>
+        <li class="beat wow"><span class="bt">2:30</span><span class="bd">A <b>simulated commit</b> reshapes the content in real time.</span></li>
+        <li class="beat"><span class="bt">3:00</span><span class="bd">Convex-native, one focused track, and the ask.</span></li>
+      </ol>
+    </section>
+
+    <!-- CONVEX -->
+    <section class="block">
+      <div class="blabel">The stack</div>
+      <h2>Built on Convex</h2>
+      <p class="bsub">Used as the engine, not a database. Three things carry the build:</p>
+      <dl class="cx">
+        <div class="cxrow"><dt>Reactive queries</dt><dd>The live board that re-ranks as scores land. <a href="https://docs.convex.dev/realtime" target="_blank" rel="noopener">docs &nearr;</a></dd></div>
+        <div class="cxrow"><dt>@convex-dev/agent</dt><dd>The profiler, generator, and critic agents. <a href="https://docs.convex.dev/agents" target="_blank" rel="noopener">docs &nearr;</a></dd></div>
+        <div class="cxrow"><dt>@convex-dev/workflow</dt><dd>The durable generate &rarr; critique loop, with retries. <a href="https://www.convex.dev/components/workflow" target="_blank" rel="noopener">docs &nearr;</a></dd></div>
+      </dl>
+      <p class="cxalso">If we get there: <code>crons</code> for monitoring, <code>HTTP actions</code> for the commit webhook, <code>vector search</code> for voice-matching, <code>file storage</code> + <code>convex-nano-banana</code> for images.</p>
+    </section>
+
+    <a class="next" href="index.html#join">
+      <div>
+        <span class="nlabel">Want to build it with me?</span>
+        <span class="ntitle">Back to the pitch &mdash; grab a seat</span>
+      </div>
+      <span class="chev">&rarr;</span>
+    </a>
+
+  </main>
 
   <footer>
-    <div>Build order is top-down. Protect Phase&nbsp;1 at all costs &mdash; it is the demo.</div>
-    <div><a href="index.html">&larr; Back to the pitch</a></div>
+    <div>Build order is top-down. Protect Phase&nbsp;1.</div>
+    <div><a href="index.html"><span class="arr">&larr;</span> Back to the pitch</a></div>
   </footer>
 
-</div>
 </body>
 </html>

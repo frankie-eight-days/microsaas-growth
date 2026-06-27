@@ -3,558 +3,262 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Micro-SaaS Agentic Growth Platform</title>
-<meta name="description" content="Near-zero CAC growth for solo builders. Generate platform-native posts and visuals for the niche communities your users actually live in." />
+<title>Townie — looking for 1–3 builders</title>
+<meta name="description" content="Solo founder building an agentic platform for micro-SaaS lead generation. Looking for 1-3 builders for the YC AI Growth Hackathon." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0b0e;
-    --panel:#131217;
-    --panel-2:#17151c;
-    --inner:#0e0d12;
-    --line:rgba(255,255,255,.08);
-    --line-2:rgba(255,255,255,.14);
-    --ink:#f4f1ee;
-    --muted:#a39e98;
-    --faint:#736e69;
-    --accent:#ff7a18;
-    --accent-2:#ffb347;
-    --glow:rgba(255,122,24,.18);
+    --paper:#FBFAF7;
+    --surface:#FFFFFF;
+    --ink:#1A1613;
+    --muted:#6E665E;
+    --faint:#A29A90;
+    --line:#EAE3D8;
+    --line-soft:#F1ECE3;
+    --accent:#E2580B;
+    --accent-ink:#B8460A;
+    --accent-soft:#FBEEE4;
+    --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+    --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   body{
-    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);
+    font-family:var(--font-body);
+    background:var(--paper);
     color:var(--ink);
-    line-height:1.5;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    background-image:
-      radial-gradient(900px 500px at 85% -10%, var(--glow), transparent 60%),
-      radial-gradient(700px 400px at -10% 110%, rgba(255,179,71,.08), transparent 55%);
+    line-height:1.6;
+    font-size:16px;
   }
-  .wrap{
-    width:100%;
-    max-width:1120px;
-    margin:0 auto;
-    padding:clamp(20px,3.5vw,40px);
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    gap:clamp(18px,2.4vw,28px);
-  }
+  a{color:inherit}
 
-  /* top strip */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
-  .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 14px var(--glow)}
-  .tagchip{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
-  .nav{display:flex;gap:6px}
-  .nav a{font-size:12.5px;color:var(--muted);text-decoration:none;padding:5px 13px;border-radius:999px;border:1px solid transparent;transition:.2s}
-  .nav a:hover{color:var(--ink)}
-  .nav a.active{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  /* top bar */
+  .bar{
+    max-width:760px;margin:0 auto;
+    padding:22px clamp(20px,5vw,28px) 0;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .brand .mark{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+  .barlink{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:.18s}
+  .barlink:hover{color:var(--ink);border-color:var(--accent)}
+  .barlink .arr{color:var(--accent)}
+  .next{display:flex;align-items:center;justify-content:space-between;gap:16px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:22px 26px;background:var(--surface);margin-top:44px;transition:border-color .18s,transform .18s}
+  .next:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .next:hover .chev{transform:translateX(3px)}
+  .nlabel{display:block;font-size:13.5px;color:var(--muted);margin-bottom:3px}
+  .ntitle{display:block;font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .chev{font-size:26px;color:var(--accent);flex:0 0 auto;transition:transform .18s}
 
-  /* hero */
-  .hero{display:flex;flex-direction:column;gap:clamp(16px,2.2vw,24px)}
-  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
-  h1{font-size:clamp(28px,4.1vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700;max-width:20ch}
-  h1 .grad{background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .thread{max-width:760px;margin:0 auto;padding:clamp(26px,5vw,44px) clamp(20px,5vw,28px) 80px}
 
-  /* diagram */
-  .diagram{
-    display:flex;align-items:center;justify-content:center;
-    gap:clamp(8px,1.3vw,18px);
-    flex-wrap:wrap;
-    border:1px solid var(--line);
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border-radius:18px;
-    padding:clamp(18px,2.6vw,30px);
-    position:relative;
-    overflow:hidden;
+  /* breadcrumb */
+  .crumb{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--faint);
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;
   }
-  .diagram:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 100% 0,var(--glow),transparent 60%);pointer-events:none}
-  .dnode{
-    display:flex;flex-direction:column;gap:4px;
-    background:var(--inner);
-    border:1px solid var(--line-2);
-    border-radius:14px;
-    padding:14px 16px;
-    min-width:148px;
-    position:relative;z-index:1;
-  }
-  .dnode.core{
-    border-color:rgba(255,122,24,.55);
-    box-shadow:0 0 26px var(--glow);
-    background:linear-gradient(180deg,rgba(255,122,24,.12),var(--inner));
-  }
-  .dnode.step{flex:1 1 0;align-items:center;text-align:center}
-  .dtag{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-2);font-weight:600}
-  .dnode strong{font-size:15px;font-weight:650;letter-spacing:-.01em}
-  .dsub{font-size:11.5px;color:var(--muted)}
-  .darrow{font-size:24px;color:var(--accent);line-height:1;position:relative;z-index:1;flex:0 0 auto}
-  .tree{position:relative;display:flex;flex-direction:column;gap:8px;padding-left:24px;z-index:1}
-  .tree:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent-2))}
-  .leaf{position:relative;background:var(--inner);border:1px solid var(--line);border-radius:11px;padding:8px 13px;min-width:172px;display:flex;flex-direction:column;gap:1px}
-  .leaf:before{content:"";position:absolute;left:-24px;top:50%;width:24px;height:2px;background:var(--accent);opacity:.65}
-  .leaf strong{font-size:13px;font-weight:600}
-  .leaf span{font-size:11px;color:var(--faint)}
-  .dcaption{text-align:center;font-size:clamp(14px,1.45vw,16.5px);color:var(--muted);max-width:62ch;margin:4px auto 0}
-  .dcaption b{color:var(--ink);font-weight:600}
+  .crumb .sub{color:var(--accent-ink);font-weight:500}
+  .crumb .dot{color:var(--line)}
 
-  /* pain (one line) */
-  .pain{
-    border-left:3px solid var(--accent);
-    background:linear-gradient(90deg,rgba(255,122,24,.06),transparent 70%);
-    padding:14px 20px;
-    border-radius:0 14px 14px 0;
+  /* the post */
+  .post{display:flex;gap:clamp(14px,3vw,22px);align-items:flex-start}
+  .vote{
+    flex:0 0 auto;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:10px 12px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface);position:sticky;top:18px;min-width:62px;
+    transition:border-color .18s,transform .18s;
   }
-  .pain .label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-2);font-weight:600;margin-bottom:6px}
-  .pain p{font-size:clamp(14.5px,1.5vw,17px);color:#d7d2cc}
-  .pain p b{color:#fff;font-weight:600}
+  .vote:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .vote .arr{color:var(--accent);font-size:18px;line-height:1}
+  .vote .score{font-family:var(--font-mono);font-weight:500;font-size:22px;color:var(--ink);margin-top:2px}
+  .vote .lbl{font-family:var(--font-mono);font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
 
-  /* flow */
-  .flowhead{display:flex;align-items:center;gap:14px}
-  .flowhead h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600;white-space:nowrap}
-  .flowhead .rule{height:1px;background:var(--line);flex:1}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .card{
-    border:1px solid var(--line);
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border-radius:16px;
-    padding:18px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    position:relative;
-    transition:border-color .2s,transform .2s;
+  .postbody{min-width:0;flex:1}
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(28px,4.6vw,44px);
+    line-height:1.1;
+    letter-spacing:-.015em;
+    margin-bottom:18px;
   }
-  .card:hover{border-color:var(--line-2);transform:translateY(-2px)}
-  .num{
-    width:30px;height:30px;border-radius:9px;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:14px;
-    color:var(--bg);
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    box-shadow:0 4px 14px var(--glow);
-  }
-  .card h4{font-size:16px;font-weight:650;letter-spacing:-.01em}
-  .card .role{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600;margin-top:-4px}
-  .card p{font-size:13.2px;color:var(--muted);line-height:1.5}
-  .card ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:2px}
-  .card li{font-size:12.5px;color:#cbc6c0;padding-left:16px;position:relative;line-height:1.45}
-  .card li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
-  .card li b{color:var(--ink);font-weight:600}
-  .arrow{position:absolute;right:-11px;top:34px;z-index:2;color:var(--faint);font-size:18px;line-height:1}
-  .card:last-child .arrow{display:none}
+  h1 .u{color:var(--accent)}
+  .postbody p{font-size:clamp(16px,1.6vw,17.5px);color:#3a342e;margin:0 0 15px;max-width:60ch}
+  .postbody p strong{color:var(--ink);font-weight:600}
+  .postbody p.lead{font-size:clamp(17px,1.9vw,20px);color:var(--ink);line-height:1.45;margin-bottom:18px}
 
-  /* differentiator */
-  .diffgrid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:stretch}
-  .camp{
-    border:1px solid var(--line);
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border-radius:16px;
-    padding:16px 17px;
-    display:flex;flex-direction:column;gap:8px;
-    opacity:.82;
+  /* what you'd build — inline list */
+  .build{
+    margin:24px 0 6px;border-top:1px solid var(--line);padding-top:20px;
   }
-  .camp .ctag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600}
-  .camp h4{font-size:14.5px;font-weight:650;color:#cbc6c0}
-  .camp .names{font-size:12px;color:var(--muted);line-height:1.5}
-  .camp .miss{font-size:12px;color:var(--faint);margin-top:auto;padding-top:6px}
-  .camp .miss b{color:#c98b6b;font-weight:600}
-  .wedge{
-    border:1px solid rgba(255,122,24,.55);
-    background:linear-gradient(180deg,rgba(255,122,24,.12),var(--inner));
-    border-radius:16px;
-    padding:18px 19px;
-    display:flex;flex-direction:column;gap:9px;
-    box-shadow:0 0 28px var(--glow);
-    position:relative;
-  }
-  .wedge .ctag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-2);font-weight:700}
-  .wedge h4{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-  .wedge ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-  .wedge li{font-size:12.6px;color:#e7e2dc;padding-left:16px;position:relative;line-height:1.45}
-  .wedge li:before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+  .build .h{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:12px}
+  .step{display:flex;gap:12px;padding:7px 0;align-items:baseline}
+  .step .n{font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:500;flex:0 0 auto;width:84px}
+  .step .d{font-size:15px;color:#3a342e}
+  .step .d b{color:var(--ink);font-weight:600}
 
-  /* roles */
-  .subhead{font-size:13px;color:var(--muted);margin:-4px 0 16px}
-  .subhead b{color:var(--ink);font-weight:600}
-  .owns{display:inline-flex;align-items:center;gap:7px;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-2);font-weight:700}
-  .owns:before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 10px var(--glow)}
-  .skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-  .skill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--inner)}
-
-  /* hackathon fit */
-  .fitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .tracks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
-  .track{font-size:11px;color:var(--accent-2);border:1px solid rgba(255,122,24,.4);border-radius:999px;padding:3px 10px;font-weight:600;background:rgba(255,122,24,.06)}
-
-  /* footer */
-  footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
-  .pills{display:flex;gap:8px;flex-wrap:wrap}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
-  .pill b{color:var(--accent-2);font-weight:600}
-
-  /* demo vision addendum */
-  .addendum{margin-top:6px}
-  .beats{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
-  .beat{
-    flex:1 1 150px;min-width:150px;
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border:1px solid var(--line);border-radius:14px;
-    padding:13px 15px;display:flex;flex-direction:column;gap:7px;
-    position:relative;
+  /* comments / roles */
+  .comments{margin-top:46px}
+  .chead{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--muted);
+    padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px;
+    display:flex;justify-content:space-between;align-items:baseline;
   }
-  .beat .t{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--faint);font-variant-numeric:tabular-nums}
-  .beat strong{font-size:13px;font-weight:600;color:#d7d2cc;line-height:1.35}
-  .beat.wow{
-    border-color:rgba(255,122,24,.55);
-    background:linear-gradient(180deg,rgba(255,122,24,.12),var(--inner));
-    box-shadow:0 0 22px var(--glow);
+  .chead b{color:var(--ink);font-weight:500}
+  .comment{
+    padding:18px 0 18px 20px;border-left:2px solid var(--line-soft);
+    margin-left:2px;
   }
-  .beat.wow strong{color:var(--ink)}
-  .wt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-2)}
+  .comment:hover{border-left-color:var(--accent)}
+  .cmeta{display:flex;flex-wrap:wrap;gap:9px;align-items:baseline;margin-bottom:7px}
+  .handle{font-family:var(--font-mono);font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);padding:2px 8px;border-radius:6px;font-weight:500}
+  .crole{font-weight:600;font-size:15.5px}
+  .comment p{font-size:15px;color:#4a443d;max-width:58ch;margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
 
-  /* convex stack */
-  .cxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-  .cx{
-    background:linear-gradient(180deg,var(--panel),var(--panel-2));
-    border:1px solid var(--line);border-radius:14px;
-    padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+  /* reply / CTA */
+  .reply{
+    margin-top:46px;border:1px solid var(--line);border-radius:18px;
+    background:var(--surface);padding:clamp(22px,4vw,32px);
   }
-  .cx .cxtag{display:flex;align-items:center;gap:7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--accent-2);font-weight:600}
-  .cx .cxtag .emoji{font-size:15px;font-family:inherit}
-  .cx p{font-size:12.6px;color:var(--muted);line-height:1.45}
-  .cx p b{color:#d7d2cc;font-weight:600}
-  .cxnote{font-size:11.5px;color:var(--faint);margin-top:-2px}
-  a.cx{text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-  a.cx:hover{border-color:var(--line-2);transform:translateY(-2px)}
-  a.cx:hover .cxlink{color:var(--accent)}
-  .cxlink{margin-top:auto;padding-top:2px;font-size:11px;font-weight:600;color:var(--faint)}
+  .reply .rk{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:12px}
+  .reply h2{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin-bottom:8px}
+  .reply p{font-size:16px;color:#4a443d;margin-bottom:20px;max-width:48ch}
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    background:var(--accent);color:#fff;font-weight:600;font-size:16px;
+    padding:13px 22px;border-radius:12px;transition:background .18s,transform .18s;
+  }
+  .cta:hover{background:var(--accent-ink);transform:translateY(-1px)}
+  .rsmall{font-family:var(--font-mono);font-size:12.5px;color:var(--faint);margin-top:16px}
 
-  @media(max-width:900px){
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .arrow{display:none}
-    .diffgrid{grid-template-columns:1fr;gap:10px}
-    .camp,.wedge{opacity:1}
-    .fitgrid{grid-template-columns:1fr}
+  footer{
+    max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,28px) 60px;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--faint);
   }
-  @media(max-width:720px){
-    .darrow{transform:rotate(90deg)}
-    .tree{padding-left:0;align-self:stretch}
-    .tree:before{display:none}
-    .leaf:before{display:none}
-    .dnode,.leaf{width:100%}
-  }
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  footer .arr{color:var(--accent)}
+
   @media(max-width:560px){
-    .grid{grid-template-columns:1fr}
+    .vote{position:static;flex-direction:row;gap:8px;min-width:0;padding:8px 12px}
+    .vote .score{font-size:18px;margin-top:0}
+    .post{flex-direction:column;gap:16px}
+    .step .n{width:auto}
+    .step{flex-direction:column;gap:2px}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .post,.comments,.reply{animation:rise .5s ease both}
+    .comments{animation-delay:.06s}.reply{animation-delay:.1s}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="topbar">
-    <div class="brand"><span class="dot"></span>Micro-SaaS Agentic Growth Platform</div>
-    <nav class="nav">
-      <a href="index.html" class="active">Pitch</a>
-      <a href="plan.html">Build Plan</a>
-    </nav>
-    <div class="tagchip">YC AI Growth Hackathon · Track: Algorithm Hacking</div>
+  <div class="bar">
+    <div class="brand"><span class="mark"></span>Townie</div>
+    <a class="barlink" href="plan.html">The 24-hour build plan <span class="arr">&rarr;</span></a>
   </div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="eyebrow">Near-zero CAC growth for solo builders</div>
-    <h1>Run the organic-growth playbook that normally needs <span class="grad">a whole marketing team.</span></h1>
+  <main class="thread">
 
-    <div class="pain">
-      <div class="label">The acute pain point</div>
-      <p>Micro-SaaS can't afford paid acquisition, so founders spend months <b>personally grinding</b> organic niche communities &mdash; this <b>agentically pipelines</b> that grind.</p>
+    <div class="crumb">
+      <span class="sub">r/buildinpublic</span>
+      <span class="dot">&bull;</span> posted by OP
+      <span class="dot">&bull;</span> YC AI Growth Hackathon
+      <span class="dot">&bull;</span> 1&ndash;3 seats open
     </div>
 
-    <div class="diagram">
-      <div class="dnode step">
-        <span class="dtag">Step 1</span>
-        <strong>Point at your repo</strong>
-        <span class="dsub">the GitHub repo / page for your micro-SaaS</span>
+    <!-- THE POST -->
+    <article class="post">
+      <a class="vote" href="#join" aria-label="Grab a seat">
+        <span class="arr">&#9650;</span>
+        <span class="score">1&ndash;3</span>
+        <span class="lbl">seats</span>
+      </a>
+
+      <div class="postbody">
+        <h1>Building a micro-SaaS is easy. <span class="u">Getting the sale</span> is the hard part.</h1>
+
+        <p class="lead"><strong>So I'm building an agentic platform for micro-SaaS lead generation &mdash; and I'm looking for 1&ndash;3 builders for the next 24 hours.</strong></p>
+
+        <p>The math rarely works for a small SaaS: the product is cheap, so the CAC (customer acquisition cost) is never there. You can't outspend on ads to land a $9-a-month customer. So founders do it by hand &mdash; hours a day trawling niche communities for leads.</p>
+
+        <p>This automates that grind. Point it at your repo; it learns what your product does and which communities care, then drafts posts that fit the conversation happening <strong>right now</strong> and surface real leads.</p>
+
+        <p>One rule, non-negotiable: <strong>every post has to actually help someone.</strong> No spam, no slop. If it wouldn't earn the upvote on its own merits, it doesn't go out &mdash; and that's the part only an LLM can do well.</p>
+
+        <p><strong>Why build it with me:</strong> I've got a plan that actually reaches a working demo &mdash; rarer than it should be. It's a pain I've lived shipping my own micro-SaaS, so the story is real. The stack fits the sponsors cleanly (Convex, agents). And honestly, it'll be fun. :)</p>
+
+        <div class="build">
+          <div class="h">What we're building / what you'd own</div>
+          <div class="step"><span class="n">profiler</span><span class="d">reads a <b>repo + site</b> into a profile of the product and its voice</span></div>
+          <div class="step"><span class="n">monitor</span><span class="d">finds the <b>communities</b> and what they're talking about now</span></div>
+          <div class="step"><span class="n">generator</span><span class="d">writes the posts, <b>scores them</b>, keeps only the ones that earn it</span></div>
+          <div class="step"><span class="n">dashboard</span><span class="d">the <b>live board</b> where it all streams in and re-ranks</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- COMMENTS = ROLES -->
+    <section class="comments">
+      <div class="chead"><span>Four roles, one owner per stage &mdash; I'll cover the rest</span> <b>1&ndash;3 seats open &darr;</b></div>
+
+      <div class="comment">
+        <div class="cmeta"><span class="handle">seat&nbsp;&middot;&nbsp;profiler</span><span class="crole">Ingestion Engineer</span></div>
+        <p>Build the agent that turns a GitHub repo and landing page into a structured profile of the product.</p>
+        <div class="tags"><span class="tag">Backend</span><span class="tag">Agents / RAG</span><span class="tag">APIs</span></div>
       </div>
 
-      <span class="darrow">&rarr;</span>
-
-      <div class="dnode step">
-        <span class="dtag">Step 2</span>
-        <strong>Deep research</strong>
-        <span class="dsub">your product + the market &mdash; customizable</span>
+      <div class="comment">
+        <div class="cmeta"><span class="handle">seat&nbsp;&middot;&nbsp;monitor</span><span class="crole">Research &amp; Realtime</span></div>
+        <p>Pull live community signal and wire the Convex reactive layer the dashboard reads from.</p>
+        <div class="tags"><span class="tag">Realtime</span><span class="tag">Scraping / APIs</span><span class="tag">Convex</span></div>
       </div>
 
-      <span class="darrow">&rarr;</span>
-
-      <div class="dnode step core">
-        <span class="dtag">Step 3</span>
-        <strong>Generate for lead gen</strong>
-        <span class="dsub">native posts + images, automatically</span>
+      <div class="comment">
+        <div class="cmeta"><span class="handle">seat&nbsp;&middot;&nbsp;generator</span><span class="crole">Generation Engineer</span></div>
+        <p>Own the post-writing and the critic that scores whether a post is good enough to ship.</p>
+        <div class="tags"><span class="tag">Prompting</span><span class="tag">LLM eval</span><span class="tag">Convex</span></div>
       </div>
-    </div>
-  </section>
 
-  <!-- FLOW -->
-  <div class="flowhead"><h2>Product Flow</h2><div class="rule"></div></div>
-  <section class="grid">
+      <div class="comment">
+        <div class="cmeta"><span class="handle">seat&nbsp;&middot;&nbsp;dashboard</span><span class="crole">Frontend / Product</span></div>
+        <p>Build the live board where content streams in and re-ranks &mdash; the thing we demo at the end.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Convex</span><span class="tag">Design</span></div>
+      </div>
+    </section>
 
-    <article class="card">
-      <div class="num">1</div>
-      <div class="arrow">&rarr;</div>
-      <div class="role">Understand the product</div>
-      <h4>Product Profiler</h4>
-      <p>An agent ingests your GitHub repo and marketing material and builds a reusable profile of the product.</p>
-      <ul>
-        <li>What it does &amp; the problem it solves</li>
-        <li>Who it's for &mdash; the exact ICP</li>
-        <li>A voice/tone spec for how it should sound</li>
-      </ul>
-    </article>
+    <!-- REPLY = CTA -->
+    <section id="join" class="reply">
+      <div class="rk">Reply to join</div>
+      <h2>Want one of the seats?</h2>
+      <p>I'm at the hackathon all weekend. Come find me, or text me and I'll tell you where I am.</p>
+      <a class="cta" href="sms:+16502833464">Text 650-283-3464 &rarr;</a>
+      <div class="rsmall">solo founder &middot; 1&ndash;3 seats &middot; first good builders win</div>
+    </section>
 
-    <article class="card">
-      <div class="num">2</div>
-      <div class="arrow">&rarr;</div>
-      <div class="role">Find &amp; watch the rooms</div>
-      <h4>Community Monitor</h4>
-      <p>You pick the niche communities your users lurk in; a deep-research agent surfaces more worth being in.</p>
-      <ul>
-        <li>Real-time watch on trends &amp; live topics</li>
-        <li>Learns each community's native voice</li>
-        <li>Knows what earns upvotes vs. shill flags</li>
-      </ul>
-    </article>
+    <a class="next" href="plan.html">
+      <div>
+        <span class="nlabel">Curious how we'd actually build it in 24 hours?</span>
+        <span class="ntitle">Read the build plan</span>
+      </div>
+      <span class="chev">&rarr;</span>
+    </a>
 
-    <article class="card">
-      <div class="num">3</div>
-      <div class="arrow">&rarr;</div>
-      <div class="role">Make native content</div>
-      <h4>Content Generator</h4>
-      <p>Joins product profile &times; live community signal to produce content tuned to the moment &mdash; in two formats.</p>
-      <ul>
-        <li><b>Posts</b> in the community's vernacular</li>
-        <li><b>Images</b> &mdash; the visual that stops the scroll</li>
-        <li>Self-critique native-ness loop + announce mode</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <div class="num">4</div>
-      <div class="arrow">&rarr;</div>
-      <div class="role">Watch it sort live</div>
-      <h4>Dashboard</h4>
-      <p>A reactive board where generated content populates the instant it's made &mdash; and re-ranks itself live.</p>
-      <ul>
-        <li>Variants stream in as they're generated</li>
-        <li>Re-sorts as native-ness scores land</li>
-        <li>Promote, tweak, or publish the winners</li>
-      </ul>
-    </article>
-
-  </section>
-
-  <!-- DIFFERENTIATOR -->
-  <div class="flowhead"><h2>Why this is different</h2><div class="rule"></div></div>
-  <section class="diffgrid">
-    <div class="camp">
-      <span class="ctag">Camp 1 &middot; what exists</span>
-      <h4>Broad-virality content farms</h4>
-      <div class="names">Blotato, Creatify, Arcads, MakeUGC &mdash; AI video/UGC chasing mass algorithmic reach.</div>
-      <div class="miss"><b>Miss:</b> built for the paid, broad-funnel reach this product replaces.</div>
-    </div>
-
-    <div class="wedge">
-      <span class="ctag">The empty middle &middot; us</span>
-      <h4>Native to the room, not the masses</h4>
-      <ul>
-        <li>Proactive original posts <b>+</b> memes, not reactive replies</li>
-        <li>Multi-platform: subreddit + niche Discord + indie X</li>
-        <li>Tuned to what the community is discussing <b>right now</b></li>
-        <li>Self-critique loop: <i>&ldquo;would a real member believe a member wrote this?&rdquo;</i></li>
-      </ul>
-    </div>
-
-    <div class="camp">
-      <span class="ctag">Camp 2 &middot; what exists</span>
-      <h4>Reddit reply-bots &amp; lead-gen</h4>
-      <div class="names">ReplyGuy, Reppit, IndiePilot, GummySearch &mdash; monitor threads, draft text replies.</div>
-      <div class="miss"><b>Miss:</b> reactive, text-only, single-platform &mdash; no original content, no memes.</div>
-    </div>
-  </section>
-
-  <!-- HACKATHON FIT -->
-  <div class="flowhead"><h2>Why this fits the hackathon</h2><div class="rule"></div></div>
-  <section class="fitgrid">
-
-    <article class="card">
-      <div class="role">Sponsor-native</div>
-      <h4>Convex is the engine</h4>
-      <p>Not a database bolt-on. Durable agent workflows run the generation loop; the reactive DB streams and re-ranks content live; vector search matches each community's voice.</p>
-    </article>
-
-    <article class="card">
-      <div class="role">One build, three tracks</div>
-      <h4>Sits across the prize lanes</h4>
-      <p>The same product reads as a fit for three tracks at once &mdash; image-driven creative, pipeline automation, and social virality.</p>
-      <div class="tracks"><span class="track">AI Ad Factory</span><span class="track">Revenue on Autopilot</span><span class="track">Algorithm Hacking</span></div>
-    </article>
-
-    <article class="card">
-      <div class="role">Founder-market fit</div>
-      <h4>A narrative judges remember</h4>
-      <p>Built by a solo founder who watched three products die to CAC. This is the tool they needed and didn't have &mdash; not a hypothetical, a scratched-own-itch.</p>
-    </article>
-
-  </section>
-
-  <!-- ROLES -->
-  <div class="flowhead"><h2>Roles we're filling</h2><div class="rule"></div></div>
-  <p class="subhead">A team of four &mdash; <b>one builder owns each stage</b> of the workflow.</p>
-  <section class="grid">
-
-    <article class="card">
-      <span class="owns">Owns Stage 1 &middot; Profiler</span>
-      <h4>Ingestion Engineer</h4>
-      <p>Builds the agent that ingests a GitHub repo + landing page and distills it into a structured product profile.</p>
-      <div class="skills"><span class="skill">Backend</span><span class="skill">Agents / RAG</span><span class="skill">APIs &amp; parsing</span></div>
-    </article>
-
-    <article class="card">
-      <span class="owns">Owns Stage 2 &middot; Monitor</span>
-      <h4>Research &amp; Realtime Engineer</h4>
-      <p>Builds deep-research community discovery and the live signal feed of what each community is discussing now.</p>
-      <div class="skills"><span class="skill">Deep research</span><span class="skill">Scraping / APIs</span><span class="skill">Convex realtime</span></div>
-    </article>
-
-    <article class="card">
-      <span class="owns">Owns Stage 3 &middot; Generator</span>
-      <h4>Generation Engineer</h4>
-      <p>Owns content + image generation and the self-critique native-voice loop that decides what's good enough to ship.</p>
-      <div class="skills"><span class="skill">Prompt eng</span><span class="skill">LLM eval</span><span class="skill">Image gen</span></div>
-    </article>
-
-    <article class="card">
-      <span class="owns">Owns Stage 4 &middot; Dashboard</span>
-      <h4>Frontend / Product Engineer</h4>
-      <p>Builds the reactive board where content streams in and re-ranks live &mdash; the demo the judges actually see.</p>
-      <div class="skills"><span class="skill">React</span><span class="skill">Convex reactive</span><span class="skill">Design / UX</span></div>
-    </article>
-
-  </section>
+  </main>
 
   <footer>
-    <div>The hero job is direct distribution &mdash; generate the posts &amp; visuals you publish now. Quality good enough to <b style="color:var(--ink)">earn the upvote</b>, not volume to flood channels.</div>
-    <div class="pills">
-      <span class="pill">Realtime <b>Convex</b></span>
-      <span class="pill">LLM native-voice critic</span>
-      <span class="pill">Image generation</span>
-    </div>
+    <div>Built on Convex.</div>
+    <div><a href="plan.html">Read the 24-hour build plan <span class="arr">&rarr;</span></a></div>
   </footer>
 
-  <!-- DEMO VISION (addendum) -->
-  <section class="addendum">
-    <div class="flowhead"><h2>Demo Vision</h2><div class="rule"></div></div>
-    <div class="beats">
-      <div class="beat"><span class="t">0:00</span><strong>Paste a known micro-SaaS &middot; hit GO</strong></div>
-      <div class="beat"><span class="t">0:20</span><strong>Tell the story while agents cook live on screen</strong></div>
-      <div class="beat"><span class="t">1:20</span><strong>Profile &rarr; communities &rarr; native posts + memes stream into the board</strong></div>
-      <div class="beat wow"><span class="wt">&#9889; Wow</span><strong>AI writes a post + meme aimed at a specific live thread &mdash; in that community's voice</strong></div>
-      <div class="beat wow"><span class="wt">&#9889; Wow</span><strong>Live updates: a new community thread or a stage git-push instantly reshapes the content</strong></div>
-      <div class="beat"><span class="t">~3:00</span><strong>Convex-native &middot; three tracks &middot; the ask</strong></div>
-    </div>
-  </section>
-
-  <!-- THREE TRACKS (addendum) -->
-  <section class="addendum">
-    <div class="flowhead"><h2>Three tracks, one build</h2><div class="rule"></div></div>
-    <section class="fitgrid">
-      <article class="card">
-        <span class="track">Algorithm Hacking</span>
-        <h4>A niche virality engine</h4>
-        <p>Posts + memes engineered to earn upvotes inside a specific community &mdash; a social virality engine aimed at in-group resonance, not broad spray. <b>Our primary track.</b></p>
-      </article>
-      <article class="card">
-        <span class="track">AI Ad Factory</span>
-        <h4>Creative on demand</h4>
-        <p>Generates the ad creative itself &mdash; copy <b>and</b> image &mdash; variant after variant, each tuned to what a community is talking about right now. A factory for native ad units.</p>
-      </article>
-      <article class="card">
-        <span class="track">Revenue on Autopilot</span>
-        <h4>A pipeline that runs itself</h4>
-        <p>Product signal &rarr; market research &rarr; published-ready content, hands-off and continuous. The near-zero-CAC top-of-funnel runs on autopilot.</p>
-      </article>
-    </section>
-  </section>
-
-  <!-- BUILT ON CONVEX (addendum) -->
-  <section class="addendum">
-    <div class="flowhead"><h2>Built on Convex</h2><div class="rule"></div></div>
-    <p class="subhead">The sponsor stack &mdash; used as the <b>engine</b>, not a database.</p>
-    <section class="cxgrid">
-
-      <a class="cx" href="https://docs.convex.dev/realtime" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#9889;</span>Reactive queries</span>
-        <p>The dashboard that <b>re-ranks content live</b> as scores land &mdash; the beating heart of the demo.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://docs.convex.dev/agents" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#129302;</span>@convex-dev/agent</span>
-        <p>The <b>Profiler, Generator, and native-voice Critic</b> agents, each with persistent threads + memory.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://www.convex.dev/components/workflow" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#128260;</span>@convex-dev/workflow</span>
-        <p>The durable <b>generate &rarr; critique &rarr; regenerate</b> loop &mdash; survives restarts, bounded retries (Workpool).</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://docs.convex.dev/scheduling" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#9200;</span>Crons &amp; scheduled fns</span>
-        <p>Always-on <b>community monitoring</b> for live trends and fresh threads to react to.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://docs.convex.dev/functions/http-actions" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#129693;</span>HTTP actions</span>
-        <p><b>GitHub webhooks</b> ingest a new feature the moment it ships &mdash; powering the live-update wow.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://docs.convex.dev/search/vector-search" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#129517;</span>Vector search</span>
-        <p>Match a draft against the <b>community's voice</b> and dedupe against what's already been posted.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://docs.convex.dev/file-storage" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#128444;&#65039;</span>File storage</span>
-        <p>Stores every <b>generated meme image</b>, with transactional metadata and reactive status.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://github.com/dperussina/convex-nano-banana" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#127820;</span>convex-nano-banana</span>
-        <p><b>Gemini (Nano Banana) image gen</b> wired into Convex &mdash; the meme engine, auto-stored + reactive.</p>
-        <span class="cxnote">community component</span>
-        <span class="cxlink">GitHub &nearr;</span>
-      </a>
-
-      <a class="cx" href="https://www.convex.dev/components/rate-limiter" target="_blank" rel="noopener">
-        <span class="cxtag"><span class="emoji">&#128737;&#65039;</span>Rate Limiter &middot; Action Retrier</span>
-        <p>Stay under LLM provider limits and <b>retry flaky image calls</b> so the demo never stalls.</p>
-        <span class="cxlink">Docs &nearr;</span>
-      </a>
-
-    </section>
-  </section>
-
-</div>
 </body>
 </html>
