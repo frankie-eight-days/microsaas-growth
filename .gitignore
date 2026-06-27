@@ -1,0 +1,7 @@
+# internal strategy docs — keep private
+scope.md
+competitors.md
+
+# local tooling / OS
+.claude/
+.DS_Store
